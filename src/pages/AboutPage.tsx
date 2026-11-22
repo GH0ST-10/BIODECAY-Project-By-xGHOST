@@ -81,7 +81,7 @@ export const AboutPage: React.FC = () => {
           <p className="eyebrow">// Transmission Log: 001 - The Outbreak</p>
           <h1 className="page-title">Civilization Has Fallen. The Air Isn't Safe.</h1>
           <p className="page-subtitle">
-            BIODECAY is not just an uncurated list of mods. It is an intentional, unified post-apocalyptic survival simulation crafted by xGHOST for Minecraft 1.20.1 Forge.
+            BIODECAY combines custom mods coded from scratch with heavily re-engineered configs of existing mods, unified by xGHOST into one seamless survival simulation for Minecraft 1.20.1 Forge.
           </p>
         </div>
       </header>
@@ -105,18 +105,16 @@ export const AboutPage: React.FC = () => {
 
             <div style={{ margin: '32px 0 16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <BookOpen className="tox" size={24} />
-              <h3>Design Philosophy: Cohesion Over Bloat</h3>
+              <h3>Custom Development: Purpose-Built Survival</h3>
             </div>
             <p>
-              Many survival modpacks suffer from "mod bloat" — combining hundreds of conflicting mechanics, unbalanced weaponry, and performance bottlenecks.
-            </p>
-            <p>
-              BIODECAY was engineered with a strict <strong>design-first philosophy</strong>:
+              Instead of dumping hundreds of conflicting mods together, BIODECAY is handcrafted from the inside out:
             </p>
             <ul>
-              <li><strong>Unified Art & Audio:</strong> Visuals, retro interface elements, ambient drone audio, and muffled respirator breathing fit together seamlessly.</li>
-              <li><strong>Tight Balance Curve:</strong> High-tier loot feels genuinely earned. Resources are scarce, encouraging tactical planning rather than reckless combat.</li>
-              <li><strong>High Performance:</strong> Optimized modern Forge architecture built to deliver smooth frame rates even in dense procedural urban ruins.</li>
+              <li><strong>Original Custom Mods:</strong> Proprietary mechanics and features developed from scratch by xGHOST specifically for this apocalyptic setting.</li>
+              <li><strong>Heavily Tuned Configs:</strong> Existing community mods had their configuration files, balance parameters, and spawn rates rewritten to eliminate conflicts and ensure balanced progression.</li>
+              <li><strong>Unified Atmosphere:</strong> Custom visuals, retro interfaces, spatial soundscapes, and gas mask respiration mechanics work as one single game engine.</li>
+              <li><strong>Performance Focused:</strong> No bloat or redundant systems — optimized Forge architecture delivering smooth frame rates across sprawling city ruins.</li>
             </ul>
 
             <div style={{ marginTop: '36px', paddingTop: '24px', borderTop: '2px solid var(--line)' }}>

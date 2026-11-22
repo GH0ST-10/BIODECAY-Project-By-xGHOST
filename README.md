@@ -36,7 +36,7 @@ npm run preview
 ## 🧭 Multi-Page Routes
 
 1. **`/` (Home)**: The complete landing page featuring the Hero, Hazard tape banners, About section, Features field manual, 3-step Deployment overview, Supply Drop (Download), Community channels, and interactive deep-dive links.
-2. **`/about` (About)**: Detailed outbreak lore, contagion timeline, design philosophy (*Cohesion Over Bloat*), full modpack technical specifications sheet, and interactive debriefing FAQ.
+2. **`/about` (About)**: Detailed outbreak lore, contagion timeline, custom mod development & tuned config philosophy, full modpack technical specifications sheet, and interactive debriefing FAQ.
 3. **`/features` (Features)**: In-depth tactical field manual breaking down the 6 core gameplay pillars (Infected AI, Procedural Scavenging, Fortifications & Electrical Grids, Environmental Biohazards, Calibrated Firearms & Crafting, Total Immersion) plus xGHOST's early-game survival rules.
 4. **`/install` (Install)**: Comprehensive deployment walkthrough featuring interactive tabs for **Prism Launcher / MultiMC**, **CurseForge**, **Modrinth**, and **Official Minecraft Launcher**, complete hardware requirements matrix, JVM argument presets, and troubleshooting fixes.
 5. **`/community` (Community)**: Global survivor communications hub with direct YouTube and Discord cards, community roles/squads (Vanguard Scouts, Enclave Engineers, Field Medics, Scavengers), bug reporting guidelines, and enclave rules.
