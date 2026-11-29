@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, ShieldCheck, Bug, Radio, HeartHandshake } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { HazardTape } from '../components/HazardTape';
+import { ShowcaseSection } from '../components/ShowcaseSection';
 import { YouTubeIcon, DiscordIcon } from '../components/SocialIcons';
 
 export const CommunityPage: React.FC = () => {
@@ -112,6 +113,11 @@ export const CommunityPage: React.FC = () => {
               </span>
             </div>
           </a>
+        </div>
+
+        {/* Featured Videos & Shorts */}
+        <div style={{ marginBottom: '56px' }}>
+          <ShowcaseSection embedded />
         </div>
 
         {/* Squads and Roles */}
