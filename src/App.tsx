@@ -5,6 +5,7 @@ import { Loader } from './components/Loader';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
+import { MusicPlayer } from './components/MusicPlayer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -92,6 +93,8 @@ export const App: React.FC = () => {
       </Routes>
 
       <Footer />
+
+      <MusicPlayer />
 
       <Toast
         isVisible={toast.isVisible}

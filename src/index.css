@@ -1552,3 +1552,407 @@ footer p {
   background: #000;
   border: 2px solid #000;
 }
+
+/* ---------- BIODECAY Radio Music Player ---------- */
+.radio-deck {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: 316px;
+  max-width: calc(100vw - 24px);
+  background: rgba(23, 19, 13, 0.96);
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000, inset 0 0 0 2px var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 160ms ease;
+}
+
+.radio-deck.playing {
+  box-shadow: 6px 6px 0 #000, inset 0 0 0 2px var(--gold);
+}
+
+.radio-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.radio-play-mini {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #1a1104;
+  border: 2px solid #000;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.28), inset 2px 2px 0 rgba(255, 255, 255, 0.28), 2px 2px 0 #000;
+  cursor: pointer;
+  transition: transform 80ms steps(2);
+}
+
+.radio-play-mini:hover {
+  transform: translate(1px, 1px);
+}
+
+.radio-play-mini:active {
+  transform: translate(2px, 2px);
+}
+
+.radio-dock-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.radio-dock-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.radio-dock-ico {
+  color: var(--toxic);
+}
+
+.radio-dock-label {
+  font-family: var(--pixel);
+  font-size: 7px;
+  letter-spacing: 0.6px;
+  color: var(--toxic);
+  text-transform: uppercase;
+}
+
+.radio-dock-title {
+  width: 100%;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radio-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.radio-mini-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: #241d12;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+.radio-mini-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* Expanded Deck Body */
+.radio-body {
+  padding: 14px 14px 12px;
+  border-bottom: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.radio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.radio-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--pixel);
+  font-size: 8px;
+  color: var(--toxic);
+  text-transform: uppercase;
+}
+
+.radio-led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #4e4537;
+}
+
+.radio-led.on {
+  background: var(--toxic);
+  box-shadow: 0 0 6px var(--toxic);
+  animation: blink 1.2s steps(2) infinite;
+}
+
+.radio-counter {
+  font-family: var(--pixel);
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.radio-now-playing {
+  background: #0d0b08;
+  border: 2px solid var(--line);
+  padding: 10px 12px;
+}
+
+.radio-track-title {
+  font-family: var(--pixel);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radio-track-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Progress & Volume Sliders */
+.radio-progress-wrap,
+.radio-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radio-time {
+  font-family: var(--pixel);
+  font-size: 7px;
+  color: var(--muted);
+  flex: none;
+  min-width: 36px;
+}
+
+.radio-time:last-child {
+  text-align: right;
+}
+
+.radio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    var(--gold) 0%,
+    var(--gold) var(--pct, 0%),
+    #241d12 var(--pct, 0%),
+    #241d12 100%
+  );
+  border: 2px solid #000;
+  cursor: pointer;
+}
+
+.radio-slider.radio-volume {
+  background: linear-gradient(
+    to right,
+    var(--toxic) 0%,
+    var(--toxic) var(--pct, 0%),
+    #241d12 var(--pct, 0%),
+    #241d12 100%
+  );
+}
+
+.radio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 14px;
+  background: var(--text);
+  border: 2px solid #000;
+  cursor: pointer;
+}
+
+.radio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 14px;
+  background: var(--text);
+  border: 2px solid #000;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* Transport Controls */
+.radio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.radio-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #241d12;
+  color: var(--muted);
+  border: 2px solid var(--line);
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.radio-icon-btn:hover {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+.radio-icon-btn.active {
+  color: var(--toxic);
+  border-color: var(--toxic);
+  background: rgba(168, 212, 58, 0.12);
+}
+
+.radio-play-btn {
+  width: 44px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #1a1104;
+  border: 3px solid #000;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.28), inset 3px 3px 0 rgba(255, 255, 255, 0.28), 3px 3px 0 #000;
+  cursor: pointer;
+  transition: transform 80ms steps(2);
+}
+
+.radio-play-btn:hover {
+  transform: translate(1px, 1px);
+}
+
+.radio-play-btn:active {
+  transform: translate(3px, 3px);
+}
+
+/* Playlist */
+.radio-playlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+.radio-track-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #120f0a;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.radio-track-item:hover {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+.radio-track-item.active {
+  background: #241d12;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.radio-track-num {
+  font-family: var(--pixel);
+  font-size: 8px;
+  color: #6b624f;
+  flex: none;
+}
+
+.radio-track-item.active .radio-track-num {
+  color: var(--toxic);
+}
+
+.radio-track-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Retro Equalizer Bars */
+.radio-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.radio-eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  background: var(--toxic);
+  animation: radio-eq 680ms steps(4) infinite alternate;
+}
+
+.radio-eq i:nth-child(2) {
+  animation-delay: 180ms;
+  height: 10px;
+}
+
+.radio-eq i:nth-child(3) {
+  animation-delay: 340ms;
+  height: 6px;
+}
+
+.radio-eq.small {
+  height: 10px;
+  flex: none;
+}
+
+@keyframes radio-eq {
+  0% { height: 3px; }
+  50% { height: 11px; }
+  100% { height: 5px; }
+}
+
+@media (max-width: 520px) {
+  .radio-deck {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+}
