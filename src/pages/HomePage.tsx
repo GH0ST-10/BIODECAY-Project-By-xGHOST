@@ -7,7 +7,6 @@ import { HazardTape } from '../components/HazardTape';
 import { AboutSection } from '../components/AboutSection';
 import { FeaturesSection } from '../components/FeaturesSection';
 import { InstallSection } from '../components/InstallSection';
-import { ShowcaseSection } from '../components/ShowcaseSection';
 import { DownloadSection } from '../components/DownloadSection';
 import { CommunitySection } from '../components/CommunitySection';
 import { SEO } from '../components/SEO';
@@ -76,9 +75,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onDownloadClick, isDownloadR
         </div>
       </div>
 
-      <ShowcaseSection />
-
-      <div style={{ position: 'relative', borderTop: '2px solid var(--line)' }}>
+      <div style={{ position: 'relative' }}>
         <InstallSection />
         <div className="wrap" style={{ marginTop: '-48px', marginBottom: '48px' }}>
           <Link to="/install" className="section-readmore">
