@@ -29,5 +29,11 @@ export const SOUNDTRACK: Track[] = [
     title: 'Save Me Some',
     artist: 'BIODECAY OST',
     src: '/audio/Save_Me_Some.mp3'
+  },
+  {
+    id: 'letters-to-the-dam',
+    title: 'Letters To The Dam',
+    artist: 'BIODECAY OST',
+    src: '/audio/Letters_To_The_Dam.mp3'
   }
 ];
