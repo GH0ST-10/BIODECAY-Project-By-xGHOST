@@ -1956,3 +1956,43 @@ footer p {
     width: calc(100vw - 24px);
   }
 }
+
+.radio-deck.waiting {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.radio-deck.ready {
+  opacity: 1;
+  transform: none;
+  transition: opacity 320ms ease, transform 320ms ease, box-shadow 160ms ease;
+}
+
+.radio-unlock-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--toxic);
+  color: #0d0b08;
+  border: 0;
+  border-bottom: 3px solid #000;
+  font-family: var(--pixel);
+  font-size: 7px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: radio-pulse 1.8s ease-in-out infinite;
+}
+
+.radio-unlock-banner:hover {
+  background: var(--gold);
+}
+
+@keyframes radio-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}

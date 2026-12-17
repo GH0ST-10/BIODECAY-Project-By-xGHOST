@@ -24,11 +24,16 @@ const formatTime = (seconds: number): string => {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 };
 
-export const MusicPlayer: React.FC = () => {
+interface MusicPlayerProps {
+  siteLoaded?: boolean;
+}
+
+export const MusicPlayer: React.FC<MusicPlayerProps> = ({ siteLoaded = true }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userPausedRef = useRef(false);
   const shouldPlayOnTrackChangeRef = useRef(true);
   const isFirstRenderRef = useRef(true);
+  const audioBlessedRef = useRef(false);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -61,6 +66,7 @@ export const MusicPlayer: React.FC = () => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = isMuted ? 0 : volume;
+    audio.muted = isMuted;
     try {
       localStorage.setItem(VOLUME_STORAGE_KEY, String(volume));
     } catch {
@@ -68,51 +74,105 @@ export const MusicPlayer: React.FC = () => {
     }
   }, [volume, isMuted]);
 
-  // Attempt automatic playback on initial load & unlock on first user gesture if browser blocks autoplay
+  // If user interacts during the initial zombie loading screen, silently bless the <audio> element
+  // so unmuted playback succeeds automatically the instant the loader finishes.
   useEffect(() => {
+    if (siteLoaded || audioBlessedRef.current) return;
     const audio = audioRef.current;
     if (!audio) return;
 
+    const blessAudio = () => {
+      if (audioBlessedRef.current || userPausedRef.current) return;
+      audioBlessedRef.current = true;
+      const prevMuted = audio.muted;
+      audio.muted = true;
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.muted = prevMuted;
+        }).catch(() => {
+          audio.muted = prevMuted;
+          audioBlessedRef.current = false;
+        });
+      }
+      cleanup();
+    };
+
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart', 'click'];
+    const cleanup = () => {
+      events.forEach((evt) => window.removeEventListener(evt, blessAudio, true));
+    };
+
+    events.forEach((evt) => window.addEventListener(evt, blessAudio, { capture: true, passive: true }));
+    return cleanup;
+  }, [siteLoaded]);
+
+  // Autoplay immediately once site finishes loading; if browser blocks unmuted autoplay,
+  // unlock automatically on the first user gesture anywhere on the page.
+  useEffect(() => {
+    if (!siteLoaded) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    let cancelled = false;
+
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart', 'click'];
+
+    const removeUnlockListeners = () => {
+      events.forEach((evt) => window.removeEventListener(evt, handleUserGesture, true));
+      audio.removeEventListener('canplay', handleCanPlay);
+    };
+
     const tryAutoplay = () => {
-      if (userPausedRef.current) return;
+      if (cancelled || userPausedRef.current || !audio.paused) return;
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
+            if (cancelled) return;
             setIsPlaying(true);
             setNeedsInteraction(false);
             removeUnlockListeners();
           })
           .catch(() => {
+            if (cancelled) return;
             setIsPlaying(false);
             setNeedsInteraction(true);
           });
       }
     };
 
-    const handleUserGesture = () => {
+    const handleCanPlay = () => {
+      if (!userPausedRef.current && audio.paused) {
+        tryAutoplay();
+      }
+    };
+
+    const handleUserGesture = (e: Event) => {
       if (userPausedRef.current) {
         removeUnlockListeners();
+        return;
+      }
+      // Let direct clicks on the radio player buttons handle themselves without double-toggling
+      if (e.target instanceof Element && e.target.closest('.radio-deck-controls-guard')) {
         return;
       }
       tryAutoplay();
     };
 
-    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart', 'click'];
-
-    const removeUnlockListeners = () => {
-      events.forEach((evt) => window.removeEventListener(evt, handleUserGesture, true));
-    };
-
     events.forEach((evt) => window.addEventListener(evt, handleUserGesture, { capture: true, passive: true }));
+    audio.addEventListener('canplay', handleCanPlay);
 
-    // Try playing immediately
+    // Attempt autoplay right after the site finishes loading
     tryAutoplay();
 
     return () => {
+      cancelled = true;
       removeUnlockListeners();
     };
-  }, []);
+  }, [siteLoaded]);
 
   // Load and play when track changes (skip redundant reload on initial mount)
   useEffect(() => {
@@ -128,7 +188,7 @@ export const MusicPlayer: React.FC = () => {
     setDuration(0);
     audio.load();
 
-    if (shouldPlayOnTrackChangeRef.current && !userPausedRef.current) {
+    if (siteLoaded && shouldPlayOnTrackChangeRef.current && !userPausedRef.current) {
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise
@@ -142,13 +202,13 @@ export const MusicPlayer: React.FC = () => {
           });
       }
     }
-  }, [currentIndex]);
+  }, [currentIndex, siteLoaded]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (isPlaying) {
+    if (!audio.paused) {
       userPausedRef.current = true;
       shouldPlayOnTrackChangeRef.current = false;
       audio.pause();
@@ -157,6 +217,8 @@ export const MusicPlayer: React.FC = () => {
     } else {
       userPausedRef.current = false;
       shouldPlayOnTrackChangeRef.current = true;
+      audio.muted = isMuted;
+      audio.volume = isMuted ? 0 : volume;
       audio
         .play()
         .then(() => {
@@ -167,7 +229,7 @@ export const MusicPlayer: React.FC = () => {
           setIsPlaying(false);
         });
     }
-  }, [isPlaying]);
+  }, [isMuted, volume]);
 
   const selectTrack = useCallback((index: number) => {
     userPausedRef.current = false;
@@ -246,14 +308,13 @@ export const MusicPlayer: React.FC = () => {
 
   return (
     <aside
-      className={`radio-deck ${isExpanded ? 'expanded' : 'collapsed'} ${isPlaying ? 'playing' : ''}`}
+      className={`radio-deck ${isExpanded ? 'expanded' : 'collapsed'} ${isPlaying ? 'playing' : ''} ${siteLoaded ? 'ready' : 'waiting'}`}
       aria-label="BIODECAY Soundtrack Radio"
     >
       <audio
         ref={audioRef}
         src={currentTrack.src}
         preload="auto"
-        autoPlay
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
         onDurationChange={(e) => setDuration(e.currentTarget.duration || 0)}
@@ -265,9 +326,21 @@ export const MusicPlayer: React.FC = () => {
         onEnded={handleEnded}
       />
 
+      {/* Autoplay prompt badge shown only if browser blocks unmuted autoplay after load */}
+      {siteLoaded && needsInteraction && !isPlaying && !isExpanded && (
+        <button
+          type="button"
+          className="radio-unlock-banner radio-deck-controls-guard"
+          onClick={togglePlay}
+        >
+          <Volume2 size={13} aria-hidden="true" />
+          <span>Click anywhere to enable soundtrack</span>
+        </button>
+      )}
+
       {/* Expanded Panel */}
       {isExpanded && (
-        <div className="radio-body">
+        <div className="radio-body radio-deck-controls-guard">
           <div className="radio-header">
             <span className="radio-tag">
               <i className={`radio-led ${isPlaying ? 'on' : ''}`} aria-hidden="true" />
@@ -414,7 +487,7 @@ export const MusicPlayer: React.FC = () => {
       )}
 
       {/* Always-visible Compact Dock Bar */}
-      <div className="radio-dock">
+      <div className="radio-dock radio-deck-controls-guard">
         <button
           type="button"
           className="radio-play-mini"

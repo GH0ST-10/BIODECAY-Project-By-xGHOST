@@ -14,6 +14,7 @@ import { InstallPage } from './pages/InstallPage';
 import { CommunityPage } from './pages/CommunityPage';
 
 export const App: React.FC = () => {
+  const [siteLoaded, setSiteLoaded] = useState(false);
   const [toast, setToast] = useState<{
     isVisible: boolean;
     message: string | null;
@@ -26,6 +27,10 @@ export const App: React.FC = () => {
 
   const toastTimerRef = useRef<number | null>(null);
   const isDownloadReady = /^https?:\/\//i.test(DOWNLOAD_CONFIG.url.trim());
+
+  const handleSiteLoaded = useCallback(() => {
+    setSiteLoaded(true);
+  }, []);
 
   const showToast = useCallback((message: string, downloadUrl?: string) => {
     setToast({
@@ -67,7 +72,7 @@ export const App: React.FC = () => {
         Skip to content
       </a>
 
-      <Loader />
+      <Loader onLoaded={handleSiteLoaded} />
 
       <Navbar
         onDownloadClick={handleDownloadClick}
@@ -94,7 +99,7 @@ export const App: React.FC = () => {
 
       <Footer />
 
-      <MusicPlayer />
+      <MusicPlayer siteLoaded={siteLoaded} />
 
       <Toast
         isVisible={toast.isVisible}
